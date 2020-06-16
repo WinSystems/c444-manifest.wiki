@@ -6,6 +6,7 @@ The ITX-P-C444 is an industrial Pico-ITX single board computer (SBC) based upon 
 
 Product Web Page: [https://www.winsystems.com/product/itx-p-c444/](https://www.winsystems.com/product/itx-p-c444/)
 
+Hardware Quick Start Guide: XXX
 
 ## The Software
 Two software packages are available for the product. Both are built from the same Yocto-based, and both are available for download from the product page.
