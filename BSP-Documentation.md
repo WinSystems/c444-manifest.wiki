@@ -81,4 +81,22 @@ Doing the following will make debug without a display extremely difficult withou
 `boot`  
 2. Login to linux and run the following from the command line  
 `sudo systemctl disable serial-getty@ttymxc0.service`   
-The step above assumes the console was coming out over UART 1
+The step above assumes the console was coming out over UART 1   
+   
+## Adjusting U-Boot Delay  
+U-Boot has a delay before running the boot command. This can be adjusted by changing the bootdelay environment variable. It will be difficult to break into u-boot if this variable is set too small.   
+`setenv bootdelay [desired delay time in seconds]`  
+
+## Using OPKG  
+OPKG can be used to pull in additional packages. Here are some commands for using it:  
+
+Pull in package manifest:      
+`sudo opkg update`   
+
+List available packages for install:   
+`sudo opkg list`  
+
+Install a package:   
+`sudo opkg install [insert package name here]`   
+
+
