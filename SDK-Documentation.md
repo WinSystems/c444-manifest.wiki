@@ -23,7 +23,8 @@ SDK Setup
 `source /opt/fsl-imx-ipk-xwayland/4.14-sumo/environment-setup-aarch64-poky-linux`  
 (path may be different depending on installation directory selected in step 4)
 
-6. After that run the following: unset LDFLAGS 
+6. After that run the following: `unset LDFLAGS`   
+
 From there you should be good to build for your target from your development machine. You will have to run steps 5 and 6 every time you open a new terminal that you would like to build for the target in. You can use tools like scp and ssh to send files over the network to your target and run commands.
 
 Building Linux on a Development Machine
