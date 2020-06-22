@@ -70,7 +70,27 @@ The files needed to flash the emmc are imx-boot-imx8mqpicoitx-sd.bin-flash_evk a
 `./uuu -b emmc_all ~/progemmc/imx-boot-imx8mqpicoitx-sd.bin-flash_evk \`  
 `~/progemmc/fsl-image-validation-imx-imx8mqpicoitx-[date code].rootfs.sdcard`
 
-# Image Usage  
+# Image Usage
+
+## Accessing U-Boot  
+U-Boot's console by default is piped out over UART 1 at 115200 baud. Press any key over the console to stop it from running the default boot command. It has a three second delay by default before it runs the boot command.  
+Common u-boot commands:  
+`?`  
+Prints out help with all the commands it supports  
+  
+`printenv`  
+Prints out a list of all the environment variables  
+  
+`setenv [variable to set] '[value to set it to]'`  
+Sets the environment variable  to desired value
+
+`saveenv`  
+Preserves all of the current environment variables between resets.
+
+`env default -a`  
+Sets all the environment variables back to defaults  
+
+
 ## Disabling Linux console  
 
 Doing the following will make debug without a display extremely difficult without reflashing the image. Proceed with caution.
