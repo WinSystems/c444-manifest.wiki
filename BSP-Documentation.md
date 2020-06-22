@@ -90,11 +90,11 @@ Preserves all of the current environment variables between resets.
 `env default -a`  
 Sets all the environment variables back to defaults  
 
-##Switching Device Trees
+## Switching Device Trees
 The image produced by the fsl-image-qt-imx target comes with two device trees by default. One supports HDMI, and the other supports a 1024x768 panel. Here is how to switch between the two from u-boot.  
 `setenv fdt_file 'fsl-imx8mq-picoitx-lvds-auo.dtb'`  
 `saveenv`  
-The above switches to the panel device tree.
+The above switches to the panel device tree.  
 `setenv fdt_file 'fsl-imx8mq-picoitx.dtb'`  
 `saveenv`  
 The above switches to the HDMI device tree  
@@ -104,12 +104,12 @@ Linux can be booted from the eMMC or uSD. Here are the u-boot commands for switc
 uSD boot:  
 `setenv mmcroot '/dev/mmcblk0p2 rootwait rw'`  
 `setenv mmcdev 0`  
-`saveenv` 
+`saveenv`  
 `boot`   
 eMMC boot:  
 `setenv mmcroot '/dev/mmcblk1p2 rootwait rw'`  
 `setenv mmcdev 1`  
-`saveenv` 
+`saveenv`  
 `boot`   
 
 ## Disabling Linux console  
