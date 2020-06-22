@@ -27,7 +27,7 @@ Yocto can build an SDK for the target platform, allowing developers to build and
 
 From there you should be good to build for your target from your development machine. You will have to run steps 5 and 6 every time you open a new terminal that you would like to build for the target in. You can use tools like scp and ssh to send files over the network to your target and run commands.
 
-##Building Linux Kernel on a Development Machine
+## Building Linux Kernel on a Development Machine
 The kernel and device tree can be rebuilt using the SDK. The source can be cloned from the WinSystems GitHub like so:
 git clone https://github.com/WinSystems/linux-imx8m.git
 
