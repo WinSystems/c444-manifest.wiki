@@ -63,10 +63,4 @@ Example command for building the kernel on a machine with 16 threads available
 make -j16 Image
 
 
-Paths of files you might be interested in editing
-
-include/configs/imx8mq_evk.h - Select drivers to build in, modify default environment variables and 					  settings
-
-board/freescale/imx8mq_evk/imx8mq_evk.c - Startup of u-boot once memory has been initialized
-
 
