@@ -69,3 +69,16 @@ The files needed to flash the emmc are imx-boot-imx8mqpicoitx-sd.bin-flash_evk a
 `cd ~/yocto_setup/mfgtools/uuu`  
 `./uuu -b emmc_all ~/progemmc/imx-boot-imx8mqpicoitx-sd.bin-flash_evk \`  
 `~/progemmc/fsl-image-validation-imx-imx8mqpicoitx-[date code].rootfs.sdcard`
+
+# Image Usage  
+## Disabling Linux console  
+
+Doing the following will make debug without a display extremely difficult without reflashing the image. Proceed with caution.
+1. Stop at uboot and type the following commands  
+`setenv console 'null'`  
+`setenv silent 1`  
+`saveenv`  
+`boot`  
+2. Login to linux and run the following from the command line  
+`sudo systemctl disable serial-getty@ttymxc0.service`   
+The step above assumes the console was coming out over UART 1
