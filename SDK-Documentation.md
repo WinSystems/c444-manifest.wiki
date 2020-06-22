@@ -5,9 +5,9 @@ The SDK (Software Development Kit) is a bundle of tools, libraries, and drivers 
 
 Yocto can build an SDK for the target platform, allowing developers to build and deploy applications, uboot, and the kernel remotely. The SDK is built automatically with every image build (ex: fsl-image-validation-imx). Here are the steps for setting it up on a development machine.
 
-SDK Setup
 
-# Build SDK with Yocto / bitbake
+
+## Build and install SDK with Yocto / bitbake
 1. Build target image in Yocto:  
 `bitbake fsl-image-validation-imx`
 
@@ -27,7 +27,7 @@ SDK Setup
 
 From there you should be good to build for your target from your development machine. You will have to run steps 5 and 6 every time you open a new terminal that you would like to build for the target in. You can use tools like scp and ssh to send files over the network to your target and run commands.
 
-Building Linux on a Development Machine
+##Building Linux Kernel on a Development Machine
 The kernel and device tree can be rebuilt using the SDK. The source can be cloned from the WinSystems GitHub like so:
 git clone https://github.com/WinSystems/linux-imx8m.git
 
