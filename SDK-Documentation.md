@@ -8,8 +8,8 @@ Yocto can build an SDK for the target platform, allowing developers to build and
 
 
 ## Build and install SDK with Yocto / bitbake
-1. Build target image in Yocto:  
-`bitbake fsl-image-validation-imx`
+1. Build the toolchain in Yocto:  
+` bitbake meta-toolchain-qt5`  
 
 2. From the `build` directory in yocto, change directories to the sdk directory:    
 `cd tmp/deploy/sdk`
