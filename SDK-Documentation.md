@@ -64,4 +64,49 @@ Example command for building the kernel on a machine with 16 threads available
 `make -j16 Image`  
 
 
-
+## Using the SDK in QT Creator
+QT Creator is the IDE provided by QT. Here are the steps to set up remote deployment and debug to the 444 from a development machine using QT Creator after the SDK has been installed.  
+### Configuring QT Kit using the SDK
+1. Install and open QT Creator  
+2. Open the settings window by selecting Tools->Options from the top bar.  
+3. Select Kits from the menu on the left side of the window  
+4. Select the Qt Versions tab and click Add...
+5. Navigate to `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/qt5/qmake`  (Path may vary if SDK was installed somewhere else)  
+6. Select the Compilers tab  
+  a. Select Add and GCC/C  
+  b. Set the name to C444_GCC and the path to:  
+     `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gcc`  
+  c. Click Apply  
+  d. Select Add and GCC/C++
+  e. Set the name to C444_G++ and path to:  
+     `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++`  
+  f. Click Apply
+7. Select the Debuggers tab  
+  a. Click Add  
+  b. Name it C444_GDB
+  c. Set the path to:
+     `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gdb`  
+  d. Click Apply
+8. Select the CMake tab
+  a. Click Add
+  b. Name it C444_CMake
+  c. Set the path to:
+     `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/cmake`
+  d. Click Apply
+### Setting up Remote Debug and Deployment
+1. Connect C444 to the network
+2. Get the board's IP (can be done with `ifconfig`)
+3. In Qt Creator open the settings from the top bar Tools->Options
+4. Click Add...
+5. Pick Generic Linux Device
+6. Name it C444 and give it the device's ip and set the user name and password to winsys
+7. Finish the rest of the setup prompt
+8. Select Kits from the side bar
+9. Under the Kits tab, click Add  
+  a. Set the name to C444  
+  b. Set the Device type to Generic Linux Device  
+  c. Set the Device to C444  
+  d. Set the compilers to C444_GCC and C444_G++  
+  e. Set the Debugger to C444_GDB  
+  f. Set the Qt version to Qt 5.10.1 (qt5)  
+  g. Set CMake to C444_CMake  
