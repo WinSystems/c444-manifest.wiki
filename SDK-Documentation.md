@@ -29,7 +29,7 @@ From there you should be good to build for your target from your development mac
 
 ## Building Linux Kernel on a Development Machine
 The kernel and device tree can be rebuilt using the SDK. The source can be cloned from the WinSystems GitHub like so:  
-`git clone https://github.com/WinSystems/linux-imx8m.git  
+`git clone https://github.com/WinSystems/linux-imx8m.git`  
 
 After it is done cloning, cd into the folder it pulls down.
 Here are some steps for building and modifying your own kernel.
