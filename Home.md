@@ -9,7 +9,7 @@ Product Web Page: [https://www.winsystems.com/product/itx-p-c444/](https://www.w
 Hardware Quick Start Guide: XXX
 
 ## The Software
-Two software packages are available for the product. Both are built from the same Yocto-based, and both are available for download from the product page.
+Two software packages are available for the product. Both are built from the same Yocto-base, and both are available for download from the product page.
 
 1. BSP / Board Support Package
     * Provides U-Boot, Linux Kernel, and Root File Systems
