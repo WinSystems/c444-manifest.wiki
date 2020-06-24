@@ -128,6 +128,24 @@ The step above assumes the console was coming out over UART 1
 U-Boot has a delay before running the boot command. This can be adjusted by changing the bootdelay environment variable. It will be difficult to break into u-boot if this variable is set too small.   
 `setenv bootdelay [desired delay time in seconds]`  
 
+## Device Names in Linux
+### GPIO
+| GPIO # on Connector | GPIO # in Linux |
+|---------------------|-----------------|
+| 1 | 0 |
+| 2 | 1 |
+| 3 | 3 |
+| 4 | 5 |
+| 5 | 6 |
+| 6 | 7 |
+
+One way to access them is via the sysfs interface. Here is how to export them, so they can be accessed using that interface.   
+`sudo sh -c 'echo [GPIO # in Linux] > /sys/class/gpio/export`  
+From there a folder should show up at `/sys/class/gpio/gpio[GPIO # in Linux]` that contains direction and value files. More information on the sysfs interface to GPIO can be found [here](https://www.kernel.org/doc/Documentation/gpio/sysfs.txt).  
+
+### UARTs
+UART1 shows up as `/dev/ttymxc0` and UART 2 shows up as `/dev/ttymxc1`
+
 ## Using OPKG  
 OPKG can be used to pull in additional packages. Here are some commands for using it:  
 
