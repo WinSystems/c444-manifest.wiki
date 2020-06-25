@@ -34,5 +34,5 @@ Unmount the uSD:
 `umount /dev/[uSD part 1]`  
 `umount /dev/[uSD part 2]`  
 
-Get rid of mount dirs:  
+Get rid of the mount directories:  
 `rm -rf kmnt rmnt`
