@@ -1,19 +1,19 @@
 Go to the directory the image components are deployed to:  
 `cd [yocto dir]/build/tmp/deploy/images/imx8mqpicoitx/`  
 
-Create the partition for the kernel and dts, and another partition for the rootfs:   
+Create a partition for the kernel and dts, and another partition for the rootfs:   
 `parted  --script /dev/[name of uSD] \`  
         `mklabel msdos \`  
         `mkpart primary 4MiB 150MiB \`  
         `mkpart primary 150MiB 100%`  
 
-Copy write u-boot to the uSD:  
+Write u-boot to the uSD:  
 `dd if=imx-boot-imx8mqpicoitx-sd.bin-flash_evk of=/dev/[name of uSD] seek=33 bs=1k`  
 
-Format first partition of uSD as FAT:  
+Format first partition of the uSD as FAT:  
 `mkfs.fat /dev/[uSD part 1]`  
 
-Format second partition of uSD as EXT4:  
+Format second partition of the uSD as EXT4:  
 `mkfs.ext4 /dev/[uSD part 2]`  
 
 Mount the partitions of the uSD:  
@@ -35,4 +35,4 @@ Unmount the uSD:
 `umount /dev/[uSD part 2]`  
 
 Get rid of mount dirs:  
-`rm -r kmnt rmnt`
+`rm -rf kmnt rmnt`
