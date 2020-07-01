@@ -4,9 +4,10 @@ Go to the directory the image components are deployed to:
 Create a partition for the kernel and dts, and another partition for the rootfs:   
 `parted  --script /dev/[name of uSD] \`  
         `mklabel msdos \`  
-        `mkpart primary 4MiB 150MiB \`  
+        `mkpart primary 8MiB 150MiB \`  
         `mkpart primary 150MiB 100%`  
-
+Ensure that the first partition is at least 8MiB away from the start of the disk. If it is too close to the start, it will conflict with where the environment variables for u-boot get saved.  
+  
 Write u-boot to the uSD:  
 `dd if=imx-boot-imx8mqpicoitx-sd.bin-flash_evk of=/dev/[name of uSD] seek=33 bs=1k`  
 
