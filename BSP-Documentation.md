@@ -22,8 +22,8 @@
 `mkdir ~/winYocto`
 
 3. Download the repo tool and add it to the path. Doesn’t have to be in ~/bin  
-`mkdir ~/bin curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo`  
-`chmod a+x ~/bin/repo`  
+`mkdir ~/bin curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo`
+`chmod a+x ~/bin/repo`
 `export PATH=~/bin:$PATH`  
   
 4. Configure git  
@@ -32,9 +32,9 @@
 `git config --list`  
 
 5. Pull down the Yocto Project layers for building a 444 image.  
-`cd ~/winYocto`
-`repo init -u https://github.com/WinSystems/c444-manifest.git -b default`  
-`repo sync`  
+    `cd ~/winYocto`    
+    `repo init -u https://github.com/WinSystems/c444-manifest.git -b default`    
+    `repo sync`    
 
 6. Configure the build directory to target the C444  
 `DISTRO=fsl-imx-xwayland MACHINE=imx8mqpicoitx source winsys-setup-release.sh -b build`
