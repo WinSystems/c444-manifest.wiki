@@ -32,7 +32,8 @@
 `git config --list`  
 
 5. Pull down the Yocto Project layers for building a 444 image.  
-`cd ~/winYocto repo init -u https://github.com/WinSystems/c444-manifest.git -b default`  
+`cd ~/winYocto`
+`repo init -u https://github.com/WinSystems/c444-manifest.git -b default`  
 `repo sync`  
 
 6. Configure the build directory to target the C444  
