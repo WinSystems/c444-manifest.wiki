@@ -1,4 +1,4 @@
-## Steps to Flash the eMMC
+## Updating the BSP on the eMMC
 
 1. Make a folder to work out of.  
 `mkdir ~/progemmc`  
