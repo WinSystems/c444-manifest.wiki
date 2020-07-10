@@ -9,3 +9,6 @@
 2. By Scanning Netowrk
 
    `sudo nmap -sP <local subnet>/24 | awk '/Nmap scan report for/{printf ;}/MAC Address:/{print " => ";}' | grep 00:01:45 | sort`
+
+   `sudo nmap -sP 192.168.30.0/24 | awk '/Nmap scan report for/{printf ;}/MAC Address:/{print " => ";}' | grep 00:01:45 | sort`
+
