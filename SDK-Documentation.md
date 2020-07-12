@@ -95,17 +95,20 @@ QT Creator is the IDE provided by QT. Here are the steps to set up remote deploy
   d. Click Apply   
 ### Setting up Remote Debug and Deployment
 1. Connect C444 to the network
-2. Get the board's IP (can be done with `ifconfig`)
-3. In Qt Creator open the settings from the top bar Tools->Options
-4. Click Add...
-5. Pick Generic Linux Device
-6. Name it C444 and give it the device's ip and set the user name and password to winsys
-7. Finish the rest of the setup prompt
-8. Select Kits from the side bar
-9. Under the Kits tab, click Add  
+2. Get the board's IP (can be done with `ifconfig` or `ip addr`)   
+3. Add the Device to Qt Creator
+  a. In Qt Creator open the settings from the top bar Tools->Options
+  b. Select Devices in the left portion of the Options Dialog Box
+  c. Click Add...
+  d. Pick Generic Linux Device
+  e. Name the device, such as C444, and provide the ip address and user name
+  f. Authentication via Keys can be set up via Qt
+  g. If password access (winsys/winsys) is preferred, this can be changed after the wizard completes.
+9. Select Kits from the side bar
+10. Under the Kits tab, click Add  
   a. Set the name to C444  
-  b. Set the Device type to Generic Linux Device  
-  c. Set the Device to C444  
+  b. Set the Device type to Generic Linux Device, and Start Wizard   
+  c. Set the Device Name, such as:C444  
   d. Set the compilers to C444_GCC and C444_G++  
   e. Set the Debugger to C444_GDB  
   f. Set the Qt version to Qt 5.10.1 (qt5)  
