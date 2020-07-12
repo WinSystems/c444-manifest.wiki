@@ -77,22 +77,22 @@ QT Creator is the IDE provided by QT. Here are the steps to set up remote deploy
   b. Set the name to C444_GCC and the path to:  
      `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gcc`  
   c. Click Apply  
-  d. Select Add and GCC/C++
-  e. Set the name to C444_G++ and path to:  
-     `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++`  
-  f. Click Apply
+  d. Select Add and GCC/C++   
+  e. Set the name to C444_G++ and path to:   
+     `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++`   
+  f. Click Apply   
 7. Select the Debuggers tab  
   a. Click Add  
-  b. Name it C444_GDB
-  c. Set the path to:
+  b. Name it C444_GDB   
+  c. Set the path to:   
      `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gdb`  
-  d. Click Apply
+  d. Click Apply   
 8. Select the CMake tab
-  a. Click Add
-  b. Name it C444_CMake
-  c. Set the path to:
-     `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/cmake`
-  d. Click Apply
+  a. Click Add   
+  b. Name it C444_CMake   
+  c. Set the path to:   
+     `/opt/fsl-imx-ipk-xwayland/4.14-sumo/sysroots/x86_64-pokysdk-linux/usr/bin/cmake`   
+  d. Click Apply   
 ### Setting up Remote Debug and Deployment
 1. Connect C444 to the network
 2. Get the board's IP (can be done with `ifconfig`)
