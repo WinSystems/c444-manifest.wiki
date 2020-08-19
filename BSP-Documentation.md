@@ -120,6 +120,8 @@ U-Boot has a delay before running the boot command. This can be adjusted by chan
 | 4 | 5 |
 | 5 | 6 |
 | 6 | 7 |
+| Blue Status LED | 84 | 
+| Green User_LED | 132 | 
 
 One way to access them is via the sysfs interface. Here is how to export them, so they can be accessed using that interface.   
 `sudo sh -c 'echo [GPIO # in Linux] > /sys/class/gpio/export`  
