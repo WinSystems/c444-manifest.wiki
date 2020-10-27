@@ -6,31 +6,7 @@
 
 * 200GB of Disk Space available
 
-* Needs to be running one of the following:
-
-  *  Ubuntu 16.04 (LTS)
-
-  *  Ubuntu 18.04 (LTS)
-
-  *  Ubuntu 19.04
-
-  *  Fedora 28
-
-  *  Fedora 29
-
-  *  Fedora 30
-
-  *  CentOS 7.x
-
-  *  Debian GNU/Linux 8.x (Jessie)
-
-  *  Debian GNU/Linux 9.x (Stretch)
-
-  *  Debian GNU/Linux 10.x (Buster)
-
-  *  OpenSUSE Leap 15.1
-
-Development was originally done and verified on a machine running 18.04, so the package install commands are based on it.
+* Ubuntu 18.04
 
 ## Steps to build
 
@@ -56,14 +32,19 @@ Development was originally done and verified on a machine running 18.04, so the 
     `repo sync`    
 
 5. Configure the build directory to target the C444  
-`MACHINE=imx8mq-itx-p-c444 DISTRO=c444-xwayland source winsys-setup-release.sh -b build`
+  `MACHINE=imx8mq-itx-p-c444 DISTRO=c444-xwayland source winsys-setup-release.sh -b build`
+  
+6. Run the following to prevent Chromium from failing to build:  
+  `ulimit -n 10000`
+  
+7. Accept the EULA, and begin building the image. In this case the image will be the winsys-image-demo, but there are other target builds available.  
+  `bitbake winsys-image-demo`
+  
+8. Once the build has completed the image will be under tmp/deploy/images/imx8mq-itx-p-c444
 
-6. Accept the EULA, and begin building the image. In this case the image will be the winsys-image-demo, but there are other target builds available.  
-`bitbake winsys-image-demo`
+The files needed to flash a uSD are winsys-image-demo-imx8mq-itx-p-c444.wic.bz2 and winsys-image-demo-imx8mq-itx-p-c444.wic.bmap
 
-7. Once the build has completed the image will be under tmp/deploy/images/imx8mq-itx-p-c444
-
-The files needed to flash the emmc are imx-boot-imx8mqpicoitx-sd.bin-flash_evk and fsl-image-validation-imx-imx8mqpicoitx-[date code here].rootfs.sdcard.bz2
+The files needed to flash the eMMC using uuu are winsys-image-demo-imx8mq-itx-p-c444.rootfs.tar.bz2 and imx-boot-imx8mq-itx-p-c444-sd.bin-flash_evk  
 
 ## Steps to program the new BSP image
 
@@ -148,15 +129,3 @@ From there a folder should show up at `/sys/class/gpio/gpio[GPIO # in Linux]` th
 
 ### UARTs
 UART1 shows up as `/dev/ttymxc0` and UART 2 shows up as `/dev/ttymxc1`
-
-## Using OPKG  
-OPKG can be used to pull in additional packages. Here are some commands for using it:  
-
-Pull in package manifest:      
-`sudo opkg update`   
-
-List available packages for install:   
-`sudo opkg list`  
-
-Install a package:   
-`sudo opkg install [insert package name here]`   
