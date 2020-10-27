@@ -1,4 +1,4 @@
-## Updating the BSP on the MicroSD / uSD
+## Updating the BSP on the MicroSD / uSD 4.14
 
 1. Go to the directory the image components are deployed to:  
 `cd [yocto dir]/build/tmp/deploy/images/imx8mqpicoitx/`  
