@@ -73,11 +73,11 @@ Preserves all of the current environment variables between resets.
 Sets all the environment variables back to defaults  
 
 ## Switching Device Trees
-The image produced by the fsl-image-qt-imx target comes with two device trees by default. One supports HDMI, and the other supports a 1024x768 panel. Here is how to switch between the two from u-boot.  
-`setenv fdt_file 'fsl-imx8mq-picoitx-lvds-auo.dtb'`  
+The image produced by the winsys-image-demo target comes with two device trees by default. One supports HDMI, and the other supports a 1024x768 panel. Here is how to switch between the two from u-boot.  
+`setenv fdt_file 'imx8mq-itx-p-c444-lvds-auo.dtb'`  
 `saveenv`  
 The above switches to the panel device tree.  
-`setenv fdt_file 'fsl-imx8mq-picoitx.dtb'`  
+`setenv fdt_file 'imx8mq-itx-p-c444.dtb'`  
 `saveenv`  
 The above switches to the HDMI device tree  
 
