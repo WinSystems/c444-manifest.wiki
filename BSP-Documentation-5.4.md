@@ -18,7 +18,7 @@
 `libgl1-mesa-dev libglu1-mesa-dev mercurial autoconf automake groff curl lzop asciidoc`  
 `sudo apt install u-boot-tools repo`  
 
-2. Make a directory for the sources and build to take place. Doesn’t have to be ~/winYocto.  
+2. Create a project directory. Doesn’t have to be ~/winYocto.  
 `mkdir ~/winYocto`
   
 3. Configure git.  
@@ -26,12 +26,12 @@
 `git config --global user.email "Your Email"`  
 `git config --list`  
 
-4. Pull down the Yocto Project layers for building a 444 image.  
+4. Pull down the Yocto Project layers for building the c444 image.  
     `cd ~/winYocto`    
     `repo init -u https://github.com/WinSystems/c444-manifest.git -b master -m itx-p-c444_5.4.24.xml`    
     `repo sync`    
 
-5. Configure the build directory to target the C444.  
+5. Configure the build directory to target the c444.  
   `MACHINE=imx8mq-itx-p-c444 DISTRO=c444-xwayland source winsys-setup-release.sh -b build`
   
 6. Run the following to avoid Chromium build failures.  
