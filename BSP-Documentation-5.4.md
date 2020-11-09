@@ -10,7 +10,7 @@
 
 ## Steps to build
 
-1. Pull in packages needed for build.
+1. Pull in packages needed for build.  
 `sudo apt install gawk wget git-core diffstat unzip texinfo gcc-multilib \`  
 `build-essential chrpath socat libsdl1.2-dev`  
 `sudo apt install libsdl1.2-dev xterm sed cvs subversion coreutils texi2html \`  
