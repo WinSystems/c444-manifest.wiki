@@ -10,7 +10,7 @@
 
 ## Steps to build
 
-1. Pull in packages needed for build  
+1. Pull in packages needed for build.
 `sudo apt install gawk wget git-core diffstat unzip texinfo gcc-multilib \`  
 `build-essential chrpath socat libsdl1.2-dev`  
 `sudo apt install libsdl1.2-dev xterm sed cvs subversion coreutils texi2html \`  
@@ -21,7 +21,7 @@
 2. Make a directory for the sources and build to take place. Doesn’t have to be ~/winYocto.  
 `mkdir ~/winYocto`
   
-3. Configure git  
+3. Configure git.  
 `git config --global user.name "Your Name"`  
 `git config --global user.email "Your Email"`  
 `git config --list`  
@@ -31,16 +31,16 @@
     `repo init -u https://github.com/WinSystems/c444-manifest.git -b master -m itx-p-c444_5.4.24.xml`    
     `repo sync`    
 
-5. Configure the build directory to target the C444  
+5. Configure the build directory to target the C444.  
   `MACHINE=imx8mq-itx-p-c444 DISTRO=c444-xwayland source winsys-setup-release.sh -b build`
   
-6. Run the following to avoid Chromium build failures:  
+6. Run the following to avoid Chromium build failures.  
   `ulimit -n 10000`
   
 7. Accept the EULA, and begin building the image. In this case the image will be the winsys-image-demo, but there are other target builds available.  
   `bitbake winsys-image-demo`
   
-8. Once the build has completed the image will be under tmp/deploy/images/imx8mq-itx-p-c444
+8. Once the build has completed the image will be under tmp/deploy/images/imx8mq-itx-p-c444.
 
 The files needed to flash a uSD are winsys-image-demo-imx8mq-itx-p-c444.wic.bz2 and winsys-image-demo-imx8mq-itx-p-c444.wic.bmap
 
