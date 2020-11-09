@@ -50,7 +50,7 @@ The files needed to flash the eMMC using uuu are winsys-image-demo-imx8mq-itx-p-
 
 [ Updating the BSP on the eMMC](https://github.com/WinSystems/c444-manifest/wiki/BSP:-Update-the-eMMC#updating-the-bsp-on-the-emmc)
 
-[ Updating the BSP on the uSD](https://github.com/WinSystems/c444-manifest/wiki/BSP:-Update-the-uSD#updating-the-bsp-on-the-microsd--usd)
+[ Updating the BSP on the μSD](https://github.com/WinSystems/c444-manifest/wiki/BSP:-Update-the-uSD#updating-the-bsp-on-the-microsd--usd)
 
 # Image Usage
 
@@ -82,8 +82,8 @@ The above switches to the panel device tree.
 The above switches to the HDMI device tree  
 
 ## Switching Linux Boot Media
-Linux can be booted from the eMMC or uSD. Here are the u-boot commands for switching between the two.  
-uSD boot:  
+Linux can be booted from the eMMC or μSD. Here are the u-boot commands for switching between the two.  
+μSD boot:  
 `setenv mmcroot '/dev/mmcblk0p2 rootwait rw'`  
 `setenv mmcdev 0`  
 `saveenv`  
