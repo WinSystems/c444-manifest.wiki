@@ -34,7 +34,7 @@
 5. Configure the build directory to target the C444  
   `MACHINE=imx8mq-itx-p-c444 DISTRO=c444-xwayland source winsys-setup-release.sh -b build`
   
-6. Run the following to prevent Chromium from failing to build:  
+6. Run the following to avoid Chromium build failures:  
   `ulimit -n 10000`
   
 7. Accept the EULA, and begin building the image. In this case the image will be the winsys-image-demo, but there are other target builds available.  
