@@ -92,7 +92,21 @@ eMMC boot:
 `setenv mmcroot '/dev/mmcblk1p2 rootwait rw'`  
 `setenv mmcdev 1`  
 `saveenv`  
-`boot`   
+`boot`  
+   
+## Adjusting HDMI Resolution  
+
+HDMI supports the following resolutions: 640x480p60, 720x480p60, 1280x720p60, 1920x1080p60,3840x2160p60, 4096x2160p60  
+1. Stop boot at u-boot via console  
+2. `setenv mmcargs 'setenv bootargs ${jh_clk} console=${console} root=${mmcroot} video=HDMI-A-1:[resolution goes here]@[refresh rate goes here]`  
+3. `saveenv`   
+4. Boot Linux  
+5. Edit /etc/xdg/weston/weston.ini and make sure the following is present in the file:  
+        `[output]`  
+        `name=HDMI-A-1`  
+        `mode=[resolution goes here]`  
+  
+ 
 
 ## Disabling Linux console  
 
