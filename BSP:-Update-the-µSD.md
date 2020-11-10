@@ -1,4 +1,4 @@
-## Updating the BSP on the MicroSD / µSD 5.4
+## Updating the BSP on the µSD 5.4
 
 1. Go to the deployment directory of the image components:  
 `cd [yocto dir]/build/tmp/deploy/images/imx8mq-itx-p-c444/`  
