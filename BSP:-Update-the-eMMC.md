@@ -11,10 +11,10 @@ The `uuu` tool is a Linux based tool that needs to be downloaded and compiled. I
 `cd ~/progemmc`
 
 2. Download and set up the uuu tool  
-`sudo apt install libusb-1.0-0-dev libzip-dev libbz2-dev pkg-config build-essential git cmake`   
+`sudo apt install libusb-1.0-0-dev libzip-dev libbz2-dev libssl-dev pkg-config build-essential git cmake`   
 `mkdir ~/yocto_setup`  
 `cd ~/yocto_setup`  
-`git clone https://github.com/NXPmicro/mfgtools.git`   
+`git clone https://github.com/NXPmicro/mfgtools.git -b uuu_1.3.191`   
 `cd mfgtools`   
 `cmake .`   
 `make`   
