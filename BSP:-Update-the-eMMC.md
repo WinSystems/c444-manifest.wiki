@@ -4,6 +4,8 @@ NXP provides manufacturing tools to directly access the i.MX 8M device. One of t
 
 `uuu` may not be the easiest tool to use nor the fastest, but it does provide a reliable way to recover and re-image a C444 board that is otherwise unable to boot. An alternative would be to program a uSD card and use that for recovery boot.
 
+A USB host-to-host cable is required to program the eMMC. Connect the USB3 port on the C444 to any USB3 port on your development system.  
+
 The `uuu` tool is a Linux based tool that needs to be downloaded and compiled. Instructions are as follows:
 
 1. Make a work folder where the uuu tool can be compiled.   
@@ -28,4 +30,4 @@ The `uuu` tool is a Linux based tool that needs to be downloaded and compiled. I
 `cd ~/progemmc`     
 `bunzip2 -dk -f ./winsys-image-demo-imx8mq-itx-p-c444-[date code].rootfs.sdcard.bz2`     
 `cd ~/yocto_setup/mfgtools/uuu`     
-`./uuu -b emmc_all ~/progemmc/imx-boot-imx8mq-itx-p-c444-sd.bin-flash_evk ~/progemmc/winsys-image-demo-imx8mq-itx-p-c444-[date code].rootfs.sdcard`   
+`sudo ./uuu -b emmc_all ~/progemmc/imx-boot-imx8mq-itx-p-c444-sd.bin-flash_evk ~/progemmc/winsys-image-demo-imx8mq-itx-p-c444-[date code].rootfs.sdcard`   
