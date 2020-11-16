@@ -1,15 +1,16 @@
 # SDK Documentation 5.4
 
 ## Background 
-The SDK (Software Development Kit) is a bundle of tools, libraries, and drivers which are used to support development and deployment of applications on the ITX-P-C444 product. 
+The SDK (Software Development Kit) is a bundle of tools, libraries, and drivers which support development and deployment of applications on the ITX-P-C444 product.  
 
-Yocto can build an SDK for the target platform, allowing developers to build and deploy applications, uboot, and the kernel remotely. The SDK is built automatically with every image build (ex: fsl-image-validation-imx). Here are the steps for setting it up on a development machine.
+Yocto can build an SDK for the target platform, allowing developers to build and deploy applications, u-boot, and the kernel remotely. The SDK is built automatically with every image build (ex: fsl-image-validation-imx). Here are the steps for setting it up on a development machine.
 
 
 
 ## Build and install SDK with Yocto / bitbake
 1. Build the toolchain in Yocto:  
 ` bitbake winsys-image-demo -c populate_sdk`  
+This step will create a script file that can be run on any Linux machine to create the SDK.  
 
 2. From the `build` directory in yocto, change directories to the sdk directory:    
 `cd tmp/deploy/sdk`
