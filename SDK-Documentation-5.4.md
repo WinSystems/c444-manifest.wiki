@@ -1,32 +1,35 @@
 # SDK Documentation 5.4
 
 ## Background 
-The SDK (Software Development Kit) is a bundle of tools, libraries, and drivers which support development and deployment of applications on the ITX-P-C444 product.  
+The SDK (Software Development Kit) is a bundle of tools, libraries, and drivers that support development and deployment of applications on the ITX-P-C444 product.  
 
 Yocto can build an SDK for the target platform, allowing developers to build and deploy applications, u-boot, and the kernel remotely. The SDK is built automatically with every image build (ex: fsl-image-validation-imx). Here are the steps for setting it up on a development machine.
 
 
 
 ## Build and install SDK with Yocto / bitbake
-1. Build the toolchain in Yocto:  
+1. Build the toolchain in Yocto.  
 ` bitbake winsys-image-demo -c populate_sdk`  
 This step will create a script file that can be run on any Linux machine to create the SDK.  
 
-2. From the `build` directory in yocto, change directories to the sdk directory:    
+2. From the `build` directory in yocto, change directories to the sdk directory.    
 `cd tmp/deploy/sdk`
 
-3. Run the file ending in .sh in the directory that was opened in the previous step:    
+3. Run the file ending in .sh in the directory that was opened in the previous step.    
 `./c444-xwayland-glibc-x86_64-winsys-image-demo-aarch64-imx8mq-itx-p-c444-toolchain-5.4-zeus.sh`
 
-4. It will prompt for a directory to be installed to. By default it gets installed under `/opt/`
+    This script file can be run on any Linux machine to create a development machine for the C444.
 
-5. Once it has finished installing you can run the following to set up your environment:   
+4. It will prompt for a directory to be installed to. By default it gets installed under `/opt/`.
+
+5. Once it has finished installing you can run the following to set up your environment.  
 `source /opt/c444-xwayland/5.4-zeus/environment-setup-aarch64-poky-linux`  
-(path may be different depending on installation directory selected in step 4)
+(Path may be different depending on the installation directory selected in step 4)
 
-6. After that run the following: `unset LDFLAGS`   
+6. After that run the following.  
+ `unset LDFLAGS`   
 
-From there you should be good to build for your target from your development machine. You will have to run steps 5 and 6 every time you open a new terminal that you would like to build for the target in. You can use tools like scp and ssh to send files over the network to your target and run commands.
+From there you should be good to build for your target from your development machine. You will have to run steps 5 and 6 every time you open a new terminal to build the target. You can use tools like scp and ssh to transmit files over the network to your target and run commands.
 
 ## Building Linux Kernel on a Development Machine
 The kernel and device tree can be rebuilt using the SDK. The source can be cloned from the WinSystems GitHub like so:  
@@ -35,34 +38,34 @@ The kernel and device tree can be rebuilt using the SDK. The source can be clone
 After it is done cloning, cd into the folder it pulls down.
 Here are some steps for building and modifying your own kernel.
 
-Setup config file for building kernel:  
+To set up the configuration file for building a kernel.  
 `make defconfig`  
 From this point the drivers built can be modified by editing the .config file in this folder.  
 
-Build the kernel:  
-`make Image -j[Number of threads available on build machine]`  
+To build the kernel.  
+`make Image -j[Number of threads]`  
 
-Build the device tree:  
+To build the device tree.  
 `make dtbs`  
-The path to the device tree source is `arch/arm64/boot/dts/freescale/imx8mq-itx-p-c444.dts` if changes are desired.  
+The path to the device tree source is `arch/arm64/boot/dts/freescale/imx8mq-itx-p-c444.dts`, This file can be edited if configuration changes are desired.  
 
-Build kernel modules:  
+To build kernel modules.  
 `make modules`  
 
-Copy all kernel modules to a folder:  
+To copy all kernel modules to a folder.  
 `export INSTALL_MOD_PATH=[insert path to destination folder for modules]`  
 `make modules_install`  
 
-Copy the new kernel to a target (make sure target is on same network as build machine):  
+To copy the new kernel to a target (make sure target is on same network as build machine).  
 `scp ./arch/arm64/boot/Image root@[ip of target]:/run/media/mmcblk0p1`  
-May not be root if you set up a user account. Also may not be mmcblk0p1 if you aren’t booting from the eMMC  
-Copy the new device tree  
-`scp ./arch/arm64/boot/dts/freescale/fsl-imx8mq-picoitx.dts root@[ip of target]:/run/media/mmcblk0p1`  
-May not be root if you set up a user account. Also may not be mmcblk0p1 if you aren’t booting from the eMMC  
+May not be root if you set up a user account. Also may not be mmcblk0p1 if you aren’t booting from the eMMC  .
+Tocopy the new device tree.  
+`scp ./arch/arm64/boot/dts/freescale/imx8mq-itx-p-c444.dtb root@[ip of target]:/run/media/mmcblk0p1`  
+May not be root if you set up a user account. Also may not be mmcblk0p1 if you aren’t booting from the eMMC.  
 
-Any of the make steps can be accelerated by using more threads. Add the argument -j[number of threads].  
+Any of the make steps can be accelerated by using more of the available threads. Add the argument -j[number of threads].  
 Example command for building the kernel on a machine with 16 threads available  
-`make -j16 Image`  
+`make Image -j16 `  
 
 
 ## Using the SDK in QT Creator
