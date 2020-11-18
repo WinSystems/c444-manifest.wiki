@@ -70,7 +70,7 @@ Example command for building the kernel on a machine with 16 threads available
 
 
 ## Using the SDK in QT Creator
-QT Creator is the IDE provided by QT. Here are the steps to set up remote deployment and debug to the 444 from a development machine using QT Creator after the SDK has been installed.  
+QT Creator is a cross-platform IDE provided by The QT Company. The following steps will set up remote deployment and debug of a c444 from a development machine. The SDK must be installed before proceeding.  
 ### Configuring QT Kit using the SDK
 1. Install and open QT Creator  
 2. Open the settings window by selecting Tools->Options from the top bar.  
@@ -105,10 +105,11 @@ QT Creator is the IDE provided by QT. Here are the steps to set up remote deploy
   a. In Qt Creator open the settings from the top bar Tools->Options  
   b. Select Devices in the left portion of the Options Dialog Box  
   c. Click Add...  
-  d. Pick Generic Linux Device  
-  e. Name the device, such as C444, and provide the ip address and user name  
-  f. Authentication via Keys can be set up via Qt  
-  g. If password access (winsys/winsys) is preferred, this can be changed after the wizard completes.  
+  d. Pick Generic Linux Device
+  e. Click the Start Wizard button  
+  f. Name the device, such as C444, and provide the IP address and user name (winsys)  
+  g. Authentication via Keys can be set up via Qt  
+  h. If a password is requested, enter 'winsys'.  
 9. Select Kits from the side bar
 10. Under the Kits tab, click Add  
   a. Set the name to C444  
