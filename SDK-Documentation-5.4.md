@@ -47,7 +47,7 @@ To build the kernel.
 
 To build the device tree.  
 `make dtbs`  
-The path to the device tree source is `arch/arm64/boot/dts/freescale/imx8mq-itx-p-c444.dts`, This file can be edited if configuration changes are desired.  
+The path to the device tree source is `arch/arm64/boot/dts/freescale/imx8mq-itx-p-c444.dts`. This file can be edited if configuration changes are desired.  
 
 To build kernel modules.  
 `make modules`  
@@ -58,8 +58,9 @@ To copy all kernel modules to a folder.
 
 To copy the new kernel to a target (make sure target is on same network as build machine).  
 `scp ./arch/arm64/boot/Image root@[ip of target]:/run/media/mmcblk0p1`  
-May not be root if you set up a user account. Also may not be mmcblk0p1 if you aren’t booting from the eMMC  .
-Tocopy the new device tree.  
+May not be root if you set up a user account. Also may not be mmcblk0p1 if you aren’t booting from the eMMC.  
+
+To copy the new device tree.  
 `scp ./arch/arm64/boot/dts/freescale/imx8mq-itx-p-c444.dtb root@[ip of target]:/run/media/mmcblk0p1`  
 May not be root if you set up a user account. Also may not be mmcblk0p1 if you aren’t booting from the eMMC.  
 
