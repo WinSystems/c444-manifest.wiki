@@ -18,7 +18,7 @@
     `docbook-utils python-pysqlite2 help2man make gcc g++ desktop-file-utils \`  
     `libgl1-mesa-dev libglu1-mesa-dev mercurial autoconf automake groff curl lzop asciidoc`  
   
-    `sudo apt install u-boot-tools repo`  
+    `sudo apt install u-boot-tools`  
 
 2. Create a project directory. Doesn’t have to be ~/winYocto.  
     `mkdir ~/winYocto`
