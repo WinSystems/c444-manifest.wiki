@@ -28,21 +28,26 @@
     `git config --global user.email "Your Email"`  
     `git config --list`  
 
-4. Download the Yocto Project layers for building the c444 image.  
+4. Install repo tool  
+    `mkdir ~/bin curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo`  
+    `chmod a+x ~/bin/repo`  
+    `export PATH=~/bin:$PATH`  
+
+5. Download the Yocto Project layers for building the c444 image.  
     `cd ~/winYocto`    
     `repo init -u https://github.com/WinSystems/c444-manifest.git -b master -m itx-p-c444_5.4.24.xml`    
     `repo sync`    
 
-5. Configure the build directory to target the c444.  
+6. Configure the build directory to target the c444.  
     `MACHINE=imx8mq-itx-p-c444 DISTRO=c444-xwayland source winsys-setup-release.sh -b build`
   
-6. Run the following to avoid Chromium build failures.  
+7. Run the following to avoid Chromium build failures.  
     `ulimit -n 10000`
   
-7. Accept the EULA, and begin building the image. In this case the image will be the winsys-image-demo, but there are other target builds available.  
+8. Accept the EULA, and begin building the image. In this case the image will be the winsys-image-demo, but there are other target builds available.  
     `bitbake winsys-image-demo`
   
-8. Once the build has completed the image will be under tmp/deploy/images/imx8mq-itx-p-c444.
+9. Once the build has completed the image will be under tmp/deploy/images/imx8mq-itx-p-c444.
 
 The files needed to flash a μSD are winsys-image-demo-imx8mq-itx-p-c444.wic.bz2 and winsys-image-demo-imx8mq-itx-p-c444.wic.bmap
 
