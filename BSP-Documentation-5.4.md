@@ -29,7 +29,8 @@
     `git config --list`  
 
 4. Install repo tool  
-    `mkdir ~/bin curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo`  
+    `mkdir ~/bin`  
+    `curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo`  
     `chmod a+x ~/bin/repo`  
     `export PATH=~/bin:$PATH`  
 
