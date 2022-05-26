@@ -6,7 +6,7 @@
 
 * 200GB of Disk Space available
 
-* Ubuntu 18.04
+* Ubuntu 20.04
 
 ## Steps to build
 
@@ -19,6 +19,8 @@
     `libgl1-mesa-dev libglu1-mesa-dev mercurial autoconf automake groff curl lzop asciidoc`  
   
     `sudo apt install u-boot-tools`  
+
+    `sudo apt install python`  
 
 2. Create a project directory. Doesn’t have to be ~/winYocto.  
     `mkdir ~/winYocto`
