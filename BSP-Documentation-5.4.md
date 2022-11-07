@@ -50,11 +50,11 @@
 8. Accept the EULA, and begin building the image. In this case the image will be the winsys-image-demo, but there are other target builds available.  
     `bitbake -k winsys-image-demo`
 
-   Bitbake Notes:
-   a. The `bitbake -k` option will allow bitbake to continue building as much as it can if there is an error
-   b. bitbake will need to be executed multiple times before successfully completing
-   c. If a package continues to fail compile, run the following, then rerun bitbake
-      `$ bitbake -c cleanall <recipe-name>`
+   bitbake NOTES:  
+   a. The `bitbake -k` option allows bitbake to continue building as much as it can if there is an error.  
+   b. bitbake will need to be executed multiple times before successfully completing.  
+   c. If a package continues to fail bitbake, run the code below, then rerun the bitbake command from Step 8.  
+      `bitbake -c cleanall <recipe-name>`
   
 9. Once the build has completed the image will be under tmp/deploy/images/imx8mq-itx-p-c444.
 
