@@ -198,3 +198,15 @@ root@imx8mq-itx-p-c444:~# ls /dev/gpio*
 
 ### UARTs
 UART1 shows up as `/dev/ttymxc0` and UART 2 shows up as `/dev/ttymxc1`
+
+#### RS232/485/422
+
+There are python scripts available at `/home/winsys/serial-scripts` to switch between different serial protocols.
+```
+rs232uart1.py
+rs232uart2.py
+rs422uart1.py
+rs422uart2.py
+rs485uart1.py
+rs485uart2.py
+```
