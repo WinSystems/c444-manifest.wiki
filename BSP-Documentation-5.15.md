@@ -38,7 +38,7 @@
 
 5. Download the Yocto Project layers for building the c444 image.  
     `cd ~/winYocto`    
-    `repo init -u https://github.com/WinSystems/c444-manifest.git -b master -m itx-p-c444_5.4.24.xml`    
+    `repo init -u https://github.com/WinSystems/c444-manifest.git -b 5.15 -m itx-p-c444_5.15.32.xml`    
     `repo sync`    
 
 6. Configure the build directory to target the c444.  
@@ -151,6 +151,50 @@ U-Boot inserts a time delay before running the boot command. The pause can be ad
 One way to configure and control the GPIO is via the sysfs interface. Here is how to export them so they can be accessed using that interface.   
 `sudo sh -c 'echo [GPIO # in Linux] > /sys/class/gpio/export`  
 From there a new folder at `/sys/class/gpio/gpio[GPIO # in Linux]` contains direction and value files. More information on the sysfs interface to GPIO can be found [here](https://www.kernel.org/doc/Documentation/gpio/sysfs.txt).  
+
+The descriptor-based interface is the preferred way to manipulate GPIOs. The libgpio library can be used to control GPIOs through C/C++ compiled programs. There is also gpiod, which is a Python3 interface to libgpio.
+More information can be found at: https://www.kernel.org/doc/html/v4.17/driver-api/gpio/intro.html#gpio-interfaces
+More information about GPIOD can be found at: https://wiki.loliot.net/docs/lang/python/libraries/gpiod/python-gpiod-about/
+
+GPIOD can be used directly through the command line, these are the available commands.
+```
+python3 -m gpiod.test.blink <chip> <line offset>
+python3 -m gpiod.test.bulk_blink <chip> <line offset1> [<line offset2> ...]
+python3 -m gpiod.test.sequential_blink <chip> <line offset1> \
+    [<line offset2> ...]
+python3 -m gpiod.test.button <chip> <line offset> [rising|falling|both]
+python3 -m gpiod.test.bulk_button <chip> <line offset> [<line offset2> ...]
+    <[rising|falling|both]>
+```
+Information about the GPIO chips and the pins mapped to them can be found at `/sys/kernel/debug/gpio`
+```
+root@imx8mq-itx-p-c444:~# cat /sys/kernel/debug/gpio
+gpiochip0: GPIOs 0-31, parent: platform/30200000.gpio, 30200000.gpio:
+
+gpiochip1: GPIOs 32-63, parent: platform/30210000.gpio, 30210000.gpio:
+ gpio-44  (                    |cd                  ) in  lo IRQ ACTIVE LOW
+ gpio-51  (                    |usdhc2_vmmc         ) out hi
+
+gpiochip2: GPIOs 64-95, parent: platform/30220000.gpio, 30220000.gpio:
+ gpio-87  (                    |enable              ) out hi
+
+gpiochip3: GPIOs 96-127, parent: platform/30230000.gpio, 30230000.gpio:
+ gpio-125 (                    |PCIe DIS            ) out hi
+ gpio-126 (                    |PCIe reset          ) out hi
+
+gpiochip4: GPIOs 128-159, parent: platform/30240000.gpio, 30240000.gpio:
+ gpio-141 (                    |spi1 CS0            ) out hi ACTIVE LOW
+ gpio-148 (                    |PCIe CLKREQ         ) out lo
+ gpio-154 (                    |rts                 ) out lo ACTIVE LOW
+ gpio-155 (                    |cts                 ) in  lo IRQ ACTIVE LOW
+ gpio-156 (                    |rts                 ) out hi ACTIVE LOW
+ gpio-157 (                    |cts                 ) in  hi IRQ ACTIVE LOW
+```
+Available GPIO chip devices can be found in the `/dev` directory.
+```
+root@imx8mq-itx-p-c444:~# ls /dev/gpio*
+/dev/gpiochip0  /dev/gpiochip1  /dev/gpiochip2  /dev/gpiochip3  /dev/gpiochip4
+```
 
 ### UARTs
 UART1 shows up as `/dev/ttymxc0` and UART 2 shows up as `/dev/ttymxc1`
