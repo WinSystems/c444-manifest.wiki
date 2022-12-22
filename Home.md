@@ -14,7 +14,7 @@ Two software packages are available for the product. Both are built from the sam
 1. BSP / Board Support Package
     * Provides U-Boot, Linux Kernel, and Root File Systems
       * [BSP Documentation 5.4](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-5.4)  
-      * [BSP Documentation 5.4](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-5.15)  
+      * [BSP Documentation 5.15](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-5.15)  
       * [BSP Documentation 4.14](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-4.14)  
     * BSP Download Link: XXX
 
