@@ -1,4 +1,4 @@
-# Yocto Build Guide 5.4
+# Yocto Build Guide 5.15
 
 ## Development Machine Requirements
 
