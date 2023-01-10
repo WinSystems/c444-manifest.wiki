@@ -4,7 +4,7 @@
 
 * 8GB of memory minimum
 
-* 200GB of Disk Space available
+* 300GB of Disk Space available
 
 * Ubuntu 20.04
 
@@ -16,7 +16,7 @@
   
     `sudo apt install libsdl1.2-dev xterm sed cvs subversion coreutils texi2html \`  
     `docbook-utils python-pysqlite2 help2man make gcc g++ desktop-file-utils \`  
-    `libgl1-mesa-dev libglu1-mesa-dev mercurial autoconf automake groff curl lzop asciidoc`  
+    `libgl1-mesa-dev libglu1-mesa-dev mercurial autoconf automake groff zstd curl lzop asciidoc`  
   
     `sudo apt install u-boot-tools`  
 
