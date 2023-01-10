@@ -90,10 +90,10 @@ Sets all the environment variables back to defaults
 
 ## Switching Device Trees
 The image produced by the winsys-image-demo target provides two device trees. One supports HDMI and the other supports a 1024x768 LVDS panel. This is how to select the desired device tree from the u-boot prompt.  
-`setenv fdt_file 'imx8mq-itx-p-c444-lvds-auo.dtb'`  
+`setenv fdtfile 'imx8mq-itx-p-c444-lvds-auo.dtb'`  
 `saveenv`  
 The above switches to the panel device tree.  
-`setenv fdt_file 'imx8mq-itx-p-c444.dtb'`  
+`setenv fdtfile 'imx8mq-itx-p-c444.dtb'`  
 `saveenv`  
 The above switches to the HDMI device tree  
 
