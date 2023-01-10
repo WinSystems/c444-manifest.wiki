@@ -10,7 +10,11 @@
 
 ## Steps to build
 
-1. Pull in packages needed for the build.  
+1. Pull in packages needed for the build.
+    `sudo apt update`
+
+    `sudo apt upgrade`
+
     `sudo apt install gawk wget git-core diffstat unzip texinfo gcc-multilib \`  
     `build-essential chrpath socat libsdl1.2-dev`
   
