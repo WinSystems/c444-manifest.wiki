@@ -4,7 +4,7 @@
 
 * 8GB of memory minimum
 
-* 200GB of Disk Space available
+* 315GB of Disk Space available
 
 * Ubuntu 20.04
 
