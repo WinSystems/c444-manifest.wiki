@@ -1,4 +1,4 @@
-## Updating the BSP on the eMMC using the uuu tools
+## Updating the BSP on the eMMC using the uuu tools 15.5.32
 
 NXP provides manufacturing tools to directly access the i.MX 8M device. One of these tools, uuu, can be used to update software on the eMMC device attached to the i.MX8M. 
 
