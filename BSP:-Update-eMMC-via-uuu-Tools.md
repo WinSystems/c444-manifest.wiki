@@ -1,11 +1,5 @@
 ## Updating the BSP on the eMMC using the uuu tools 5.4
 
-NXP provides manufacturing tools to directly access the i.MX 8M device. One of these tools, uuu, can be used to update software on the eMMC device attached to the i.MX8M. 
-
-`uuu` may not be the easiest tool to use, and it is not the fastest, but it does provide a reliable way to recover and re-image a C444 board that is otherwise unable to boot. (An alternative would be to program a uSD card and use that for recovery boot)
-
-The `uuu` tool is a Linux based tool that needs to be downloaded and compiled. Instructions are as follows:
-
 1. Make a work folder where the uuu tool can be compiled.   
 `mkdir ~/progemmc`  
 `cd ~/progemmc`
