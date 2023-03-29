@@ -21,7 +21,7 @@ The `uuu` tool is a Linux based tool that needs to be downloaded and compiled. I
 
 4. Copy the files needed to flash from the build directory, unzip the rootfs, and flash the eMMC  
 `cd ~/winYocto/build/tmp/deploy/images/imx8mq-itx-p-c444/`     
-`cp imx-boot-imx8mqpicoitx-sd.bin-flash_evk ~/progemmc/.`     
+`cp imx-boot-imx8mq-itx-p-c444-sd.bin-flash_evk ~/progemmc/.`     
 `cp winsys-image-demo-imx8mq-itx-p-c444-[date code].rootfs.wic.bz2 ~/progemmc/.`     
 `cd ~/progemmc`     
 `bunzip2 -dk -f ./winsys-image-demo-imx8mq-itx-p-c444-[date code].rootfs.wic.bz2`     
