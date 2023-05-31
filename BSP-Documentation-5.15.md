@@ -115,6 +115,26 @@ eMMC boot:
 `saveenv`  
 `boot`  
    
+## Setting up RTC
+
+The "PON" flag is triggered during Power-Up Reset, indicating that the time and date information have become corrupted. This flag is initially set upon power-on and must be cleared by writing "0". To accomplish this, we need to initialize the RTC device.
+
+To resolve the following error message:
+```
+root@imx8mq-itx-p-c444:/home/winsys# hwclock -r -f /dev/rtc1
+hwclock: Failed to read the time from /dev/rtc1: Invalid argument
+```
+
+To clear the PON flag, we can set the RTC clock to a valid static value.
+Run the command: `hwclock --systohc -f /dev/rtc1`
+
+Afterwards, check the time using:
+`root@imx8mq-itx-p-c444:~# hwclock -r -f /dev/rtc1`
+The output should display the correct time and date, such as `2023-05-08 22:20:58.708531+00:00`.
+
+Please note that these changes should persist even after rebooting the board, provided there is an RTC battery connected to it.
+
+
 ## Adjusting HDMI Resolution  
 HDMI supports the following resolutions: 640x480p60, 720x480p60, 1280x720p60, 1920x1080p60,3840x2160p60, 4096x2160p60, Here is how to change the resolution at the u-boot prompt.  
 1. `setenv mmcargs 'setenv bootargs ${jh_clk} console=${console} root=${mmcroot} video=HDMI-A-1:[resolution goes here]@[refresh rate goes here]`  
