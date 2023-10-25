@@ -13,13 +13,4 @@ Two software packages are available for the product. Both are built from the sam
 
 1. BSP / Board Support Package
     * Provides U-Boot, Linux Kernel, and Root File Systems
-      * [BSP Documentation 5.15](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-5.15)  
-      * [BSP Documentation 5.4](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-5.4)  
-      * [BSP Documentation 4.14](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-4.14)  
-    * BSP Download Link: XXX
-
-1. SDK / Software Development Kit
-    * Qt integration SDK for use with Qt Creator
-      * [SDK Documentation 5.4](https://github.com/WinSystems/c444-manifest/wiki/SDK-Documentation-5.4)
-      * [SDK Documentation 4.14](https://github.com/WinSystems/c444-manifest/wiki/SDK-Documentation-4.14)
-    * SDK Download Link: XXX
+      * [BSP Documentation 5.15](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-5.15) 
