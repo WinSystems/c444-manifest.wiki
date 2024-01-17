@@ -1,7 +1,3 @@
-Certainly! Here's a README format for your Yocto image customization guide:
-
----
-
 # Customizing Your Yocto Image
 
 ## Introduction
@@ -87,7 +83,7 @@ This piece of XML code will create a link from the tools/ folder located in our 
 ```xml
 <linkfile src="tools/mylayer-setup-release.sh" dest="mylayer-setup-release.sh"/>
 ```
-We need to link it so we can run our build command. It makes paths easier when it located in the root of the project.
+We need to link it so we can run our build command. It makes paths easier when its located in the root of the project.
 
 
 
@@ -102,9 +98,12 @@ The repo tool is provided by Google and it will parse the manifest file and clon
 
 ## Initialize Build directory.
 
+The `-m` parameter is for the XML file that you want to use to initialize your project.
+The `-b` parameter is for branch of your manifest directory.
+
 ```bash
     cd ~/winYocto
-    crepo init -u https://github.com/WinSystems/c444-manifest.git -b 5.15 -m itx-p-c444_5.15.32.xml
+    repo init -u https://github.com/WinSystems/c444-manifest-mylayer.git -b main -m itx-p-c444_5.15.32.xml
     repo sync
 ```
 
