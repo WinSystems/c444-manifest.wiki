@@ -48,6 +48,43 @@ To integrate your custom layer into the Yocto build, follow these detailed steps
 - Navigate to GitHub and initiate a new repository, ensuring public visibility.
 - Example: `https://github.com/YourUsername/meta-mylayer`
 
+So these are the steps to create your own Meta Reposority.
+Open a terminal and clone your Repository locally.
+
+```bash
+git clone https://github.com/YourUsername/meta-mylayer
+```
+
+We are going to create a `tools` directory which will contain a script to initialize your project's bblayers file.
+Which will contain reference to all layer's present in your Yocto Project directory.
+
+```
+mkdir tools
+touch tools/mylayer-setup-release.sh
+```
+
+You can grab out script for reference and add the following to add your layer.
+https://github.com/WinSystems/meta-winsys/blob/master/tools/winsys-setup-release.sh
+
+Add your layer in the `echo` chain as denoted by the line starting with the `+` sign. Exclude the `+` sign on your script.
+```patch
+
+echo "BBLAYERS += \"\${BSPDIR}/sources/meta-nxp-demo-experience\"" >> $BUILD_DIR/conf/bblayers.conf
+echo "BBLAYERS += \"\${BSPDIR}/sources/meta-qt6\"" >> $BUILD_DIR/conf/bblayers.conf
+echo "BBLAYERS += \"\${BSPDIR}/sources/meta-python2\"" >> $BUILD_DIR/conf/bblayers.conf
+echo "BBLAYERS += \"\${BSPDIR}/sources/meta-security/meta-tpm\"" >> $BUILD_DIR/conf/bblayers.conf
+echo "BBLAYERS += \"\${BSPDIR}/sources/meta-winsys\"" >> $BUILD_DIR/conf/bblayers.conf
++ echo "BBLAYERS += \"\${BSPDIR}/sources/meta-mylayer\"" >> $BUILD_DIR/conf/bblayers.conf
+
+if [ -d ../sources/meta-ivi ]; then
+    echo -e "\n## Genivi layers" >> $BUILD_DIR/conf/bblayers.conf
+    echo "BBLAYERS += \"\${BSPDIR}/sources/meta-gplv2\"" >> $BUILD_DIR/conf/bblayers.conf
+    echo "BBLAYERS += \"\${BSPDIR}/sources/meta-ivi/meta-ivi\"" >> $BUILD_DIR/conf/bblayers.conf
+    echo "BBLAYERS += \"\${BSPDIR}/sources/meta-ivi/meta-ivi-bsp\"" >> $BUILD_DIR/conf/bblayers.conf
+    echo "BBLAYERS += \"\${BSPDIR}/sources/meta-ivi/meta-ivi-test\"" >> $BUILD_DIR/conf/bblayers.conf
+
+```
+
 ### Establishing Your Manifest Repository
 - We advise forking our Manifest from GitHub, facilitating easier updates from our manifest repository: `https://github.com/WinSystems/c444-manifest/tree/5.15`
 - When forking, opt to clone all branches, not just the main one.
