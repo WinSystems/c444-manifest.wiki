@@ -91,10 +91,22 @@ We need to link it so we can run our build command. It makes paths easier when i
 
 
 
+## Install Repo tool
+The repo tool is provided by Google and it will parse the manifest file and clone all Repos into their respective paths.
+```bash
+   mkdir ~/bin
+   curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+   chmod a+x ~/bin/repo
+   export PATH=~/bin:$PATH`
+```
 
+## Initialize Build directory.
 
-
-
+```bash
+    cd ~/winYocto
+    crepo init -u https://github.com/WinSystems/c444-manifest.git -b 5.15 -m itx-p-c444_5.15.32.xml
+    repo sync
+```
 
 ## Testing and Validation
 - Test the built image in your target environment.
