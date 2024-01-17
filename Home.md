@@ -14,3 +14,8 @@ Two software packages are available for the product. Both are built from the sam
 1. BSP / Board Support Package
     * Provides U-Boot, Linux Kernel, and Root File Systems
       * [BSP Documentation 5.15](https://github.com/WinSystems/c444-manifest/wiki/BSP-Documentation-5.15) 
+
+## Add your own layer to our BSP.
+Our Yocto image offers a flexible and customizable platform that can be tailored to meet your specific requirements. To personalize this image, you have the option to add your own unique layer, allowing for the modification and enhancement of our default Board Support Package (BSP). 
+
+This approach not only enables you to integrate specific features and functionalities but also ensures that the final product is perfectly aligned with your project's objectives. With this customizable foundation, you can leverage the full potential of our Yocto image to create a solution that is both robust and perfectly suited to your needs.
