@@ -11,7 +11,7 @@ Before starting this customization journey, ensure you have:
 - A Yocto Project environment set up and configured according to the official Yocto Project documentation.
 - Access to our standard BSP for baseline integration.
 
-## Adding Your Custom Layer
+## Adding Your Custom Layer Using Bitbake
 Follow these steps to integrate your custom layer into the Yocto build:
 
 1. **Creating Your Layer:**
@@ -47,6 +47,38 @@ Follow these steps to integrate your custom layer into the Yocto build:
 - Create a Meta Layer repository.
 
 ### Setting Up Your Meta Layer Repository
+
+Creating a Yocto layer involves setting up a specific directory structure. A basic Yocto layer typically includes the following folders and files:
+
+1. **`conf` Directory**: This directory contains configuration files for the layer.
+   - `layer.conf`: The main configuration file for the layer. It informs BitBake about the layer's existence and its compatibility with different Yocto releases.
+
+2. **`recipes-<category>` Directories**: These directories contain the recipes. Each directory typically corresponds to a category of software or functionality (e.g., `recipes-kernel`, `recipes-graphics`). Within these directories, you structure your recipes into appropriate subdirectories.
+   - For example, if you have a recipe for an application named `example`, you might create a directory structure like `recipes-apps/example/example_1.0.bb`.
+
+3. **`classes` Directory** (Optional): If your layer provides custom BitBake classes, they go here.
+
+4. **`files` Directory** (Optional): This directory typically contains auxiliary files that are used by the recipes, such as patches or configuration files.
+
+5. **`licenses` Directory** (Optional): If your layer includes custom licenses, they are placed here.
+
+6. **`documentation` Directory** (Optional): For storing any documentation specific to the layer.
+
+Here is a visual representation of the most basic project structure for a Yocto layer:
+
+```
+meta-yourlayer/
+├── conf/
+│   └── layer.conf
+└── recipes-example/
+    └── example/
+        └── example_1.0.bb
+```
+
+In this example, `meta-yourlayer` is the name of your custom layer. The `recipes-example` directory contains a recipe for an example application. The actual recipe file (`example_1.0.bb`) includes the instructions for building the example application.
+
+This structure can be expanded as needed to include more recipes, classes, and other files relevant to your layer's functionality. The naming convention for recipes and directories should be consistent and descriptive to ensure clarity and ease of navigation.
+
 - On GitHub, create a new repository, ensuring it's publicly visible.
 - For example: `https://github.com/YourUsername/meta-mylayer`
 
@@ -136,21 +168,41 @@ CORE_IMAGE_EXTRA_INSTALL += " \
 - Ensure to clone all branches, not just the main one.
 
 ### Integrating Your Meta Layer with Your Manifest
-- Edit the XML Manifest file (e.g., `itx-p-c444_5.15.32.xml`) to include your meta layer.
-- Copy the HTTPS link from your Meta Layer repo on GitHub, excluding `.git` and appending `/` at the end.
-- Add this link to your XML file:
 
-  ```xml
-  <remote fetch="https://github.com/YourUsername/meta-mylayer/" name="mylayer"/>     
-  ```
+When working with Yocto, the manifest file plays a crucial role in managing multiple repositories. Integrating your meta layer into the manifest ensures that your custom layer is properly fetched and positioned in the build system. Here's a more detailed explanation of each step involved:
 
-- Configure the XML to clone your Meta Layer repo to the correct path:
+1. **Edit the XML Manifest File**: 
+   - Locate the XML manifest file relevant to your build, for example, `itx-p-c444_5.15.32.xml`.
+   - This file contains the information about various repositories (including layers) that the Yocto Project will fetch and use during the build process.
 
-  ```xml
-  <project remote="mylayer" name="meta-mylayer" path="sources/meta-mylayer" revision="branch_name">
-    <linkfile src="tools/mylayer-setup-release.sh" dest="mylayer-setup-release.sh"/>
-  </project>
-  ```
+2. **Prepare Your Meta Layer Repository Link**:
+   - On GitHub, navigate to your Meta Layer repository.
+   - Copy the HTTPS clone link, but modify it slightly for the manifest file. 
+   - Exclude the repository's `.git` name at the end and append a `/`. For instance, if your repo's URL is `https://github.com/YourUsername/meta-mylayer.git`, modify it to `https://github.com/YourUsername/`.
+
+3. **Add the Repository Link to the XML File**:
+   - In the manifest file, define a new remote element with the fetch attribute pointing to the URL you prepared. For example:
+     ```xml
+     <remote fetch="https://github.com/YourUsername/" name="myremote"/>     
+     ```
+   - Here, `name="myremote"` is an identifier for your remote URL that will be referenced in other parts of the manifest.
+
+4. **Configure the XML for Cloning Your Meta Layer**:
+   - After defining the remote, specify the project element to instruct the repo tool on how to handle your custom layer.
+   - The `project` tag includes several attributes:
+     - `remote="myremote"`: This links to the remote defined earlier.
+     - `name="meta-mylayer"`: The actual repository name on GitHub.
+     - `path="sources/meta-mylayer"`: The local directory path where the layer will be cloned. It's usually within the `sources` directory.
+     - `revision="main"`: The branch of your repository to be used. 
+   - For example:
+     ```xml
+     <project remote="myremote" name="meta-mylayer" path="sources/meta-mylayer" revision="main">
+       <linkfile src="tools/mylayer-setup-release.sh" dest="mylayer-setup-release.sh"/>
+     </project>
+     ```
+   - The `linkfile` tag is used to create a symbolic link. This example creates a link from the `tools/mylayer-setup-release.sh` in your meta-layer to the root of your Yocto project. This makes it easier to execute the script without navigating into the layer's directory.
+
+By following these steps, you ensure that your custom meta layer is correctly integrated into the Yocto build system. The repo tool will recognize and fetch your layer according to the instructions specified in the manifest, making it a part of the build environment.
 
 ## Installing the Repo Tool
 Google's repo tool helps manage repositories defined in a manifest file:
