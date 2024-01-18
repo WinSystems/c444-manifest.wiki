@@ -85,6 +85,51 @@ if [ -d ../sources/meta-ivi ]; then
 
 ```
 
+Now create a directory called `conf`. In here we are going to create a file called `layer.conf`
+This file makes bitbake aware of the files in your meta layer.
+
+```bash
+mkdir conf
+touch conf/layer.conf
+```
+The file `conf/layer.conf` will contain the following text.
+
+```python
+# We have a conf and classes directory, add to BBPATH
+BBPATH .= ":${LAYERDIR}"
+
+# We have a packages directory, add to BBFILES
+BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
+            ${LAYERDIR}/recipes-*/*/*.bbappend"
+
+BBFILE_COLLECTIONS += "mylayer"
+BBFILE_PATTERN_mylayer:= "^${LAYERDIR}"
+BBFILE_PRIORITY_mylayer = "11"
+LAYERSERIES_COMPAT_mylayer = "kirkstone"
+"
+```
+
+Now we are going to add a recipe to create a custom image based on the WinSystems BSP image.
+```bash
+mkdir recipes-mylayer
+mkdir recipes-mylayer/images
+touch recipes-mylayer/images/my-custom-image.bb
+```
+On the file recipes-mylayer/images/my-custom-image.bb we are going to add the following.
+
+```python
+DESCRIPTION = "My LAYER DESCRIPTION!"
+LICENSE = "MIT"
+
+require recipes-winsys/images/winsys-image-demo.bb
+
+CORE_IMAGE_EXTRA_INSTALL += " \
+	picocom \
+"
+```
+
+This would be it for the setup of you custom layer. Now let's proceed with the build process and your Manifest file.
+
 ### Establishing Your Manifest Repository
 - We advise forking our Manifest from GitHub, facilitating easier updates from our manifest repository: `https://github.com/WinSystems/c444-manifest/tree/5.15`
 - When forking, opt to clone all branches, not just the main one.
