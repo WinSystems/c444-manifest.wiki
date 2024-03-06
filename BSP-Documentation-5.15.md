@@ -173,10 +173,6 @@ U-Boot inserts a time delay before running the boot command. The pause can be ad
 | Blue Status LED | 84 | 
 | Green User_LED | 132 | 
 
-One way to configure and control the GPIO is via the sysfs interface. Here is how to export them so they can be accessed using that interface.   
-`sudo sh -c 'echo [GPIO # in Linux] > /sys/class/gpio/export`  
-From there a new folder at `/sys/class/gpio/gpio[GPIO # in Linux]` contains direction and value files. More information on the sysfs interface to GPIO can be found [here](https://www.kernel.org/doc/Documentation/gpio/sysfs.txt).  
-
 The descriptor-based interface is the preferred way to manipulate GPIOs. The libgpio library can be used to control GPIOs through C/C++ compiled programs. There is also gpiod, which is a Python3 interface to libgpio.
 More information can be found at: https://www.kernel.org/doc/html/v4.17/driver-api/gpio/intro.html#gpio-interfaces
 More information about GPIOD can be found at: https://wiki.loliot.net/docs/lang/python/libraries/gpiod/python-gpiod-about/
