@@ -76,7 +76,7 @@ The files needed to flash the eMMC using uuu are winsys-image-demo-imx8mq-itx-p-
 # Image Usage
 
 ## Accessing U-Boot  
-The U-Boot console by default is piped out over UART1 at 115200 baud. Press any key during boot to stop it from running the default boot command. It has a three second delay by default before it runs the boot command.  
+The U-Boot console by default is piped out over UART1 at 115200 baud. Press **Shift+~** during boot to stop it from running the default boot command. It has a three second delay by default before it runs the boot command.  
 Common u-boot commands:  
 `?`  
 Prints out help with all the commands it supports  
@@ -159,6 +159,11 @@ The step above assumes the console was coming out over UART1
 ## Adjusting U-Boot Delay  
 U-Boot inserts a time delay before running the boot command. The pause can be adjusted by changing the bootdelay environment variable. It will be difficult to break into u-boot if this variable is set too small.   
 `setenv bootdelay [desired delay time in seconds]`  
+
+## Installing Drivers  
+The SDK uses a set of scripts to build drivers on the c444. It is necessary to make these scripts before building any drivers.   
+`cd /usr/src/kernel`   
+`make scripts`  
 
 ## Device Names in Linux
 ### GPIO
