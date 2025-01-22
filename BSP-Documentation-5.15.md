@@ -47,7 +47,11 @@
     `repo sync`    
 
 6. Configure the build directory to target the c444.  
-    `MACHINE=imx8mq-itx-p-c444 DISTRO=c444-xwayland source winsys-setup-release.sh -b build`
+For a normal configuration:  
+    `MACHINE=imx8mq-itx-p-c444 DISTRO=c444-xwayland source winsys-setup-release.sh -b build`  
+
+    For a headless configuration:  
+    `MACHINE=imx8mq-itx-p-c444-nv DISTRO=c444-xwayland source winsys-setup-release.sh -b build`
   
 7. Run the following to avoid Chromium build failures.  
     `ulimit -n 10000`
